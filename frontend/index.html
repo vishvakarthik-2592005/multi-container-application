@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>MongoDB App</title>
+</head>
+<body>
+
+<h2>Enter Text</h2>
+<input type="text" id="inputBox" placeholder="Type something">
+<button onclick="sendData()">Submit</button>
+
+<h3>Output:</h3>
+<p id="output">Waiting...</p>
+
+<script>
+async function sendData() {
+  const inputValue = document.getElementById("inputBox").value;
+
+  const response = await fetch("http://localhost:5000/process", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ input: inputValue })
+  });
+
+  const data = await response.json();
+  document.getElementById("output").innerText = data.output;
+}
+</script>
+
+</body>
+</html>
